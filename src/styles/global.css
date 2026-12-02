@@ -1,0 +1,71 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap');
+@font-face { font-family: Valorant; src: url('/fonts/valorant-font.ttf') format('truetype'); font-display: swap; }
+
+* { box-sizing: border-box; }
+html { background: #0c0c0c; }
+body { margin: 0; color: white; font-family: Montserrat, sans-serif; background: #0c0c0c url('/img/fondo.jpg') center / cover fixed; }
+a { color: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+img { max-width: 100%; }
+.container { width: min(1110px, calc(100% - 40px)); margin: 0 auto; }
+.title-section { margin: 0; padding: 50px 0; text-align: center; font: 40px Valorant, sans-serif; }
+.section-dark { background-color: #0c0c0c; }
+.watermark { position: relative; isolation: isolate; }
+.watermark::before { content: ''; position: absolute; inset: 0; z-index: -1; background: url('/img/zk-opacity.png') -300px 100px / contain no-repeat; filter: invert(.1); pointer-events: none; }
+.empty { text-align: center; color: lightgray; padding: 30px 0 60px; }
+.page { min-height: 100vh; padding: 100px 0 80px; background-color: rgba(12,12,12,.87); }
+.hero { position: relative; isolation: isolate; height: 85vh; min-height: 480px; display: grid; place-items: center; overflow: hidden; }
+.hero video { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; opacity: .5; }
+.hero h1 { margin: 0; text-align: center; font: 60px/1 Valorant, sans-serif; text-shadow: 5px 5px 5px #0008; }
+.hero h1 span { color: lightgray; font-size: .65em; }
+.about { padding: 14vh 0 20vh; text-align: center; clip-path: polygon(0 2%, 100% 0, 100% 100%, 0 98%); }
+.about p { font-size: 18px; line-height: 1.6; }
+.about-logo { display: block; width: 250px; height: 250px; object-fit: contain; margin: 100px auto 0; }
+.home-news { position: relative; padding-bottom: 20vh; }
+.news-grid { display: grid; gap: 10px; grid-auto-rows: 270px; }
+.news-card { position: relative; border: 5px solid #dadada; background: center / cover no-repeat; transition: filter .3s; }
+.news-card:hover { filter: brightness(1.4); }
+.news-card span { position: absolute; bottom: 0; width: 100%; padding: 30px 10px; text-align: center; background: #000e; clip-path: polygon(51% 10%,100% 19%,100% 100%,0 100%,0 0); }
+.home-calendar { position: relative; padding: 10vh 0; clip-path: polygon(0 2%,100% 0,100% 100%,0 98%); }
+.home-clips { padding-bottom: 100px; }
+.match { border: 5px solid lightgray; margin-bottom: 50px; }
+.match-banner { min-height: 50px; padding: 10px; display: flex; justify-content: space-between; align-items: center; gap: 10px; background: #0f0f0f; }
+.match-body { min-height: 90px; padding: 10px; display: grid; grid-template-columns: 1fr 3fr 1fr; align-items: center; gap: 8px; background: #272727; font-size: 20px; }
+.match-results { display: flex; justify-content: center; align-items: center; gap: 10px; text-align: center; }
+.match-results img { width: 50px; height: 50px; object-fit: contain; }
+.watch { justify-self: end; padding: 8px 18px; border-radius: 5px; background: #3700f0; color: white; font-size: 18px; text-decoration: none; }
+.watch:hover { background: #c801ff; }
+.article { margin-bottom: 70px; }
+.article a { text-decoration: none; }
+.article h1, .article h2 { color: #ff00c6; margin: 30px 0; }
+.article-image { width: 100%; height: 300px; object-fit: cover; }
+.article-content { white-space: pre-wrap; line-height: 1.6; }
+.article-footer { text-align: right; color: lightgray; font-size: 20px; }
+.team-title { text-align: center; font: 30px Valorant, sans-serif; }
+.players { display: grid; justify-items: center; grid-template-columns: 1fr; gap: 40px; margin: 40px 0; }
+.player { position: relative; width: 200px; padding: 20px; background: lightgray; color: black; border-radius: 5px; text-align: center; }
+.player-photo { width: 150px; height: 150px; object-fit: cover; border-radius: 5px; }
+.player-rank { position: absolute; width: 50px; height: 50px; object-fit: contain; top: 140px; left: 75px; }
+.player h3 { margin: 30px 0 0; font-size: 23px; }
+.player p { margin: 0; }
+.clip { margin-bottom: 100px; text-align: center; font-size: 22px; }
+.clip video { display: block; width: 100%; border: 2px solid black; }
+.footer { position: relative; padding: 50px 0 20px; background: #080808; }
+.footer-groups { display: flex; justify-content: space-evenly; gap: 20px; }
+.footer-groups h2 { font: 18px Valorant, sans-serif; }
+.footer-groups a { display: block; color: lightgray; text-decoration: none; line-height: 1.5; }
+.footer-groups a:hover { color: white; }
+.footer-groups img { display: none; width: 100px; height: 100px; object-fit: contain; }
+.rights { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin-top: 50px; padding-top: 20px; border-top: 1px solid lightgray; color: lightgray; }
+@media (min-width: 768px) {
+  .hero h1 { font-size: 120px; }
+  .about { clip-path: polygon(0 8%,100% 0,100% 100%,0 92%); }
+  .news-grid { grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(12, 1fr); height: 800px; }
+  .news-card:nth-child(1) { grid-row: 1 / 7; } .news-card:nth-child(2) { grid-row: 1 / 6; } .news-card:nth-child(3) { grid-row: 1 / 8; }
+  .news-card:nth-child(4) { grid-row: 7 / 12; } .news-card:nth-child(5) { grid-row: 6 / 12; } .news-card:nth-child(6) { grid-row: 8 / 12; }
+  .players { grid-template-columns: repeat(2, 1fr); }
+  .footer-groups img { display: block; }
+}
+@media (min-width: 1200px) { .players { grid-template-columns: repeat(5, 1fr); } }
+@media (max-width: 767px) { .desktop { display: none; } .match-body { font-size: 16px; } .match-results img { width: 35px; height: 35px; } .watch { padding: 8px; font-size: 14px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; } }

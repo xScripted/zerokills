@@ -1,0 +1,22 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { jugadores } from '../data/content';
+const teams = [...new Set(jugadores.map((jugador) => jugador.team))];
+---
+<Layout title="Jugadores | Zero Kills">
+  <main class="page watermark"><div class="container">
+    <h1 class="title-section">JUGADORES</h1>
+    {teams.length ? teams.map((team) => (
+      <section>
+        <h2 class="team-title">{team}</h2>
+        <div class="players">{jugadores.filter((jugador) => jugador.team === team).map((jugador) => (
+          <article class="player">
+            <img class="player-photo" src={jugador.image || '/img/default-player.jpg'} alt={jugador.nickname} />
+            {jugador.range && <img class="player-rank" src={jugador.range} alt="Rango" />}
+            <h3>{jugador.nickname}</h3><p>{jugador.subtitle}</p>
+          </article>
+        ))}</div>
+      </section>
+    )) : <p class="empty">No hay jugadores disponibles por el momento.</p>}
+  </div></main>
+</Layout>

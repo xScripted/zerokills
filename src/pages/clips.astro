@@ -1,0 +1,12 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { clips } from '../data/content';
+---
+<Layout title="Clips | Zero Kills">
+  <main class="page watermark"><div class="container">
+    <h1 class="title-section">ZKLIPS</h1>
+    {clips.length ? clips.map((clip) => (
+      <article class="clip"><video controls preload="metadata" src={clip.url}></video><p>{clip.text}</p></article>
+    )) : <p class="empty">No hay clips disponibles por el momento.</p>}
+  </div></main>
+</Layout>

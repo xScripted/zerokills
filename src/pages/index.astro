@@ -1,0 +1,34 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Matches from '../components/Matches.astro';
+import ClipSlider from '../components/ClipSlider.svelte';
+import { noticias, calendario, clips, noticiaUrl } from '../data/content';
+---
+<Layout>
+  <main>
+    <section class="hero" aria-label="Zero Kills Esports">
+      <video autoplay muted loop playsinline poster="/img/fondo.jpg"><source src="/video/cinematica.mp4" type="video/mp4" /></video>
+      <h1>ZEROKILLS<br /><span>E-SPORTS</span></h1>
+    </section>
+    <section class="about section-dark watermark">
+      <div class="container">
+        <h2 class="title-section">Quienes somos</h2>
+        <p>Fundado el 3 de Marzo del 2021,<br />Zero Kills es un equipo de Valorant creado a partir de un grupo<br class="desktop" /> de amigos que busca disfrutar de la competición a través del trabajo y la mejora constante.</p>
+        <p>Nos gusta la tensión de un buen torneo,<br /> emocionarnos cuando las cosas salen bien y aprender de nuestros errores.</p>
+        <img class="about-logo" src="/img/zklogo.png" alt="Zero Kills" />
+      </div>
+    </section>
+    <section class="home-news container">
+      <h2 class="title-section">NOTICIAS</h2>
+      {noticias.length ? <div class="news-grid">{noticias.slice(0, 6).map((noticia) => (
+        <a class="news-card" href={noticiaUrl(noticia)} style={`background-image: url("${noticia.image}")`}><span>{noticia.title}</span></a>
+      ))}</div> : <p class="empty">No hay noticias disponibles por el momento.</p>}
+    </section>
+    <section class="home-calendar section-dark">
+      <div class="container"><h2 class="title-section">CALENDARIO</h2><Matches events={calendario.slice(0, 6)} /></div>
+    </section>
+    <section class="home-clips section-dark watermark">
+      <div class="container"><h2 class="title-section">CLIPS</h2><ClipSlider clips={clips.slice(0, 6)} client:load /></div>
+    </section>
+  </main>
+</Layout>

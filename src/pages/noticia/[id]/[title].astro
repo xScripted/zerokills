@@ -1,0 +1,17 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import { noticias, type Noticia } from '../../../data/content';
+export function getStaticPaths() {
+  return noticias.map((noticia) => ({ params: { id: noticia.id, title: noticia.title }, props: { noticia } }));
+}
+interface Props { noticia: Noticia }
+const { noticia } = Astro.props;
+---
+<Layout title={`${noticia.title} | Zero Kills`}>
+  <main class="page watermark"><article class="container article">
+    <img class="article-image" src={noticia.image} alt="" />
+    <h1>{noticia.title}</h1>
+    <p class="article-content">{noticia.description}</p>
+    <p class="article-footer">{noticia.name}<br />{noticia.date}</p>
+  </article></main>
+</Layout>

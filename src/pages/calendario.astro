@@ -1,0 +1,11 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Matches from '../components/Matches.astro';
+import { calendario } from '../data/content';
+---
+<Layout title="Calendario | Zero Kills">
+  <main class="page watermark"><div class="container">
+    <h1 class="title-section">ZKALENDARIO</h1>
+    <Matches events={calendario} />
+  </div></main>
+</Layout>

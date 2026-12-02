@@ -1,0 +1,23 @@
+---
+import type { Evento } from '../data/content';
+interface Props { events: Evento[] }
+const { events } = Astro.props;
+---
+{events.length === 0 ? <p class="empty">No hay eventos disponibles por el momento.</p> : events.map((evento) => (
+  <article class="match">
+    <div class="match-banner"><span>{evento.date}</span>{evento.type === 'partido' && <span>{evento.title}</span>}</div>
+    <div class="match-body">
+      <span>{evento.hour}</span>
+      <div class="match-results">
+        {evento.type === 'partido' ? (
+          <>
+            <img src={evento.t1logo || '/img/zklogo.png'} alt={evento.t1name || 'Zero Kills'} />
+            <span>{evento.t1score ?? '-'} - {evento.t2score ?? '-'}</span>
+            <img src={evento.t2logo || '/img/nologo.png'} alt={evento.t2name || 'Equipo rival'} />
+          </>
+        ) : <span>{evento.title}</span>}
+      </div>
+      {evento.stream && <a class="watch" href={evento.stream}>Stream</a>}
+    </div>
+  </article>
+))}

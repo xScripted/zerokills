@@ -1,0 +1,16 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { noticias, noticiaUrl } from '../data/content';
+---
+<Layout title="Noticias | Zero Kills">
+  <main class="page watermark"><div class="container">
+    <h1 class="title-section">NOTICIAS</h1>
+    {noticias.length ? noticias.map((noticia) => (
+      <article class="article">
+        <a href={noticiaUrl(noticia)}><img class="article-image" src={noticia.image} alt="" /><h2>{noticia.title}</h2></a>
+        <p class="article-content">{noticia.description}</p>
+        <p class="article-footer">{noticia.name}<br />{noticia.date}</p>
+      </article>
+    )) : <p class="empty">No hay noticias disponibles por el momento.</p>}
+  </div></main>
+</Layout>
